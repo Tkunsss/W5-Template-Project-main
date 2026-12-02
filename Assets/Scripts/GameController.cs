@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-public class GameManager : MonoBehaviour
+public class GameController : MonoBehaviour
 {
     public TMP_Text playerScoreText;
     public TMP_Text computerScoreText;
@@ -25,6 +25,7 @@ public class GameManager : MonoBehaviour
         computerScoreText.text = computerScore.ToString();
         playerChoice.sprite = question;
         computerChoice.sprite = question;
+        computerChoice.rectTransform.localScale = new Vector3(-1, 1, 1);
     }
 
     public void Play(int player)
@@ -43,6 +44,8 @@ public class GameManager : MonoBehaviour
         if (player == computer)
         {
             resultText.text = "DRAW!";
+            computerScore++;
+            playerScore++;
         }
         else if ((player == 0 && computer == 2) ||
                  (player == 1 && computer == 0) ||

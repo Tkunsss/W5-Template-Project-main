@@ -1,19 +1,34 @@
 using UnityEngine;
 
-// Assign the GameManager, then call OnButtonClick with 0 (rock), 1 (paper),
+// Assign the GameController, then call OnButtonClick with 0 (rock), 1 (paper),
 // or 2 (scissors) from each Button's On Click event.
 public class ButtonController : MonoBehaviour
 {
-    [SerializeField] private GameManager gameManager;
+    [SerializeField] private GameController gameController;
 
     public void OnButtonClick(int playerChoice)
     {
-        if (gameManager == null)
+        if (gameController == null)
         {
-            Debug.LogError("Assign a GameManager in the Inspector.", this);
+            Debug.LogError("Assign a GameController in the Inspector.", this);
             return;
         }
 
-        gameManager.Play(playerChoice);
+        gameController.Play(playerChoice);
+    }
+
+    public void PlayRock()
+    {
+        OnButtonClick(0);
+    }
+
+    public void PlayPaper()
+    {
+        OnButtonClick(1);
+    }
+
+    public void PlayScissors()
+    {
+        OnButtonClick(2);
     }
 }
